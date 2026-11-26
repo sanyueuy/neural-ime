@@ -99,6 +99,28 @@ final class MockBackend: EngineBackend {
     }
 
     func reload() {}
+
+    var llmStatus = LLMStatus()
+    var enhancedCalls: [(String, String)] = []
+
+    func getLLMStatus() -> LLMStatus {
+        return llmStatus
+    }
+
+    func setLLMConfig(enabled: Bool?, fix: Bool?, polish: Bool?, translate: Bool?) -> LLMStatus {
+        llmStatus = LLMStatus(
+            enabled: enabled ?? llmStatus.enabled,
+            fix: fix ?? llmStatus.fix,
+            polish: polish ?? llmStatus.polish,
+            translate: translate ?? llmStatus.translate
+        )
+        return llmStatus
+    }
+
+    func enhanceAsync(mode: String, text: String, completion: @Sendable @escaping (String?) -> Void) {
+        enhancedCalls.append((mode, text))
+        completion("今天我们去公园散步")
+    }
 }
 
 func check(_ cond: Bool, _ msg: String) {
@@ -186,6 +208,21 @@ struct TestRunner {
             check(client.inserted.last == "。", "chinese period is 。")
         }
 
-        print("ALL_5_SWIFT_SESSION_TESTS_PASSED")
+        // 6. LLM default-off passthrough & single-sentence extraction
+        do {
+            let backend = MockBackend()
+            let session = InputSessionState(backend: backend)
+            let client = MockTextClient()
+            client.backingText = "第一句已结束。今天去公圆散步"
+            // Default OFF: Ctrl+' must pass through without calling backend
+            check(!session.handleKeyDown(characters: "'", charactersIgnoringModifiers: "'", keyCode: 39, modifierFlags: [.control], client: client), "llm default off passthrough")
+            check(backend.enhancedCalls.isEmpty, "no llm call when disabled")
+
+            // Single-sentence extraction ignores previous sentence
+            let target = session.extractCurrentSentenceTarget(client: client)
+            check(target?.text == "今天去公圆散步", "single sentence extracted")
+        }
+
+        print("ALL_6_SWIFT_SESSION_TESTS_PASSED")
     }
 }

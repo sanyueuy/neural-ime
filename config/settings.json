@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0-p1",
+  "version": "0.4.0-p3",
   "input_mode": "quanpin",
   "allow_jianpin": true,
   "fuzzy_pinyin": false,
@@ -15,10 +15,23 @@
     "cloud_sync_enabled": false,
     "debug_log_enabled": false,
     "redact_user_text_in_logs": true,
-    "outbound_whitelist": []
+    "outbound_whitelist": [
+      "aiplatform.googleapis.com",
+      "generativelanguage.googleapis.com"
+    ]
   },
   "llm": {
     "enabled": false,
-    "model": "gemini-3.8-flash"
+    "model": "gemini-3.8-flash",
+    "timeout_ms": 3500,
+    "tasks": {
+      "fix": false,
+      "polish": false,
+      "translate": false
+    }
+  },
+  "asr": {
+    "default_engine": "sensevoice_onnx",
+    "cloud_asr_enabled": false
   }
 }

@@ -157,6 +157,19 @@ public final class InputSessionState {
             return handleEnglishTypoRescue(client: client)
         }
 
+        // Ctrl + ' / \ / / : On-demand gemini-3.8-flash fix / polish / translate (default OFF)
+        if modifierFlags.contains(.control), !isComposing {
+            if charactersIgnoringModifiers == "'" {
+                return triggerLLMEnhance(mode: "fix", client: client)
+            }
+            if charactersIgnoringModifiers == "\\" {
+                return triggerLLMEnhance(mode: "polish", client: client)
+            }
+            if charactersIgnoringModifiers == "/" {
+                return triggerLLMEnhance(mode: "translate", client: client)
+            }
+        }
+
         // Ctrl + Backspace : Forget currently highlighted candidate
         if modifierFlags.contains(.control), keyCode == 51, isComposing {
             if let cand = currentHighlightedCandidate() {
@@ -315,6 +328,60 @@ public final class InputSessionState {
             selectionRange: NSRange(location: preedit.utf16.count, length: 0),
             replacementRange: replaceRange
         )
+        return true
+    }
+
+    public func extractCurrentSentenceTarget(client: TextClientProxy) -> (text: String, replaceRange: NSRange)? {
+        let sel = client.selectedRange()
+        guard sel.location != NSNotFound else { return nil }
+        if sel.length > 0 && sel.length <= 200 {
+            if let s = client.attributedSubstring(from: sel)?.trimmingCharacters(in: .whitespacesAndNewlines),
+               !s.isEmpty {
+                return (s, sel)
+            }
+            return nil
+        }
+        guard sel.location >= 2 else { return nil }
+        let lookback = min(80, sel.location)
+        let queryRange = NSRange(location: sel.location - lookback, length: lookback)
+        guard let before = client.attributedSubstring(from: queryRange), !before.isEmpty else {
+            return nil
+        }
+
+        let delimiters: Set<Character> = ["。", "！", "？", "!", "?", "\n"]
+        let chars = Array(before)
+        var endIdx = chars.count
+        if endIdx > 0 && delimiters.contains(chars[endIdx - 1]) {
+            endIdx -= 1
+        }
+        var startIdx = endIdx
+        while startIdx > 0 && !delimiters.contains(chars[startIdx - 1]) {
+            startIdx -= 1
+        }
+        let slice = String(chars[startIdx..<endIdx]).trimmingCharacters(in: .whitespaces)
+        guard slice.count >= 2 else { return nil }
+        let replaceLen = endIdx - startIdx
+        let replaceLoc = sel.location - (chars.count - startIdx)
+        return (slice, NSRange(location: replaceLoc, length: replaceLen))
+    }
+
+    private func triggerLLMEnhance(mode: String, client: TextClientProxy) -> Bool {
+        let st = backend.getLLMStatus()
+        guard st.isTaskEnabled(mode) else {
+            return false
+        }
+        guard let target = extractCurrentSentenceTarget(client: client) else {
+            return false
+        }
+        nonisolated(unsafe) let targetClient = client
+        let range = target.replaceRange
+        backend.enhanceAsync(mode: mode, text: target.text) { [weak self] enhanced in
+            guard let self = self, !self.isComposing, let newText = enhanced, !newText.isEmpty else {
+                return
+            }
+            targetClient.insertText(newText, replacementRange: range)
+            self.appendCommittedContext(newText)
+        }
         return true
     }
 

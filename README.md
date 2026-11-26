@@ -80,6 +80,9 @@ macOS 应用 ──(IMKTextInput)──▶ NeuralIME.app (原生 arm64 Swift, ~/
 | **选词上屏** | `Space` 或 `1`–`5` | 上屏当前高亮或对应编号的候选；若仅选择前缀，会锁定前缀并继续解码剩余拼音，完成后自动合成新词 |
 | **遗忘/屏蔽候选词** | `Ctrl + Backspace` | 立即从本地删除并屏蔽当前高亮的候选词 |
 | **英文误打救回** | `Ctrl + ;` | 将光标前未切换输入法误打的拼音（如 `nixiangchulaide`）直接转为中文候选 |
+| **AI 整句纠错** | `Ctrl + '` | （默认关闭）调用 `gemini-3.8-flash` 仅修正当前光标前这一句的同音错别字 |
+| **AI 表达润色** | `Ctrl + \` | （默认关闭）润色当前句或选中文本 |
+| **AI 中英互译** | `Ctrl + /` | （默认关闭）对当前句或选中文本做中英互译 |
 | **中英切换** | 系统原生（`CapsLock` / `Ctrl + Space` / `Globe`） | 使用 macOS 原生输入法切换（`TICapsLockLanguageSwitchCapable`） |
 | **原始字母上屏** | `Return` / `Enter` | 直接将输入缓冲区中的原始英文字符上屏 |
 | **翻页 / 移动高亮** | `-` / `=` 或方向键 | 翻页查看候选词或移动高亮选项 |
@@ -106,18 +109,49 @@ macOS 应用 ──(IMKTextInput)──▶ NeuralIME.app (原生 arm64 Swift, ~/
 
 ---
 
+## 按需云端 AI 增强（`gemini-3.8-flash`，默认关闭）
+
+- **默认完全关闭**：`config/settings.json` 中 `llm.enabled` 与分场景开关（`fix` / `polish` / `translate`）默认均为 `false`，不做后台云端联想，日常打字零外发请求。
+- **凭据与白名单**：API Key 或 Vertex AI 项目 ID 仅保存在 macOS **Keychain**（`io.github.neuralime.gemini`），仅允许访问白名单域名 `aiplatform.googleapis.com` 与 `generativelanguage.googleapis.com`。
+- **本地透明审计**：每次外发请求的原文、Token 与耗时均保存在本机 `~/Library/Application Support/NeuralIME/llm_usage_report.txt`（`0600`），可在输入法菜单「AI 增强 → 查看本地发送记录与月度统计...」中随时查看。
+
+```bash
+.venv/bin/python scripts/llm_cli.py set-key "<YOUR_GEMINI_API_KEY>"
+.venv/bin/python scripts/llm_cli.py status
+.venv/bin/python scripts/llm_cli.py stats
+```
+
+---
+
+## 可选独立本地语音伴侣（`NeuralVoice`，100% 离线）
+
+语音识别拆分为独立可选进程（`scripts/start_voice_companion.sh`，按住右 `Option ⌥` 说话），`NeuralIME.app` 本身不申请麦克风权限、空闲零内存占用。双离线引擎均通过 `sandbox-exec (deny network*)` 断网实测：
+
+| 离线引擎 | 推理后端 | 平均耗时 | 实时率 (RTF) | 字错率 (CER) | 说明 |
+| :--- | :--- | ---: | ---: | ---: | :--- |
+| **`sensevoice_onnx` (默认)** | `sherpa-onnx` Int8 | `44.38 ms` | `0.0121` | **`7.32%`** | 识别准确度更高，断网可用 |
+| `wtlocal_mlx` | M5 MLX GPU (FP16) | **`16.21 ms`** | **`0.0044`** | `29.27%` | 移植自 `J3n5en/voicekey` `wtlocal`（Apache-2.0），模型按需下载至本机自用，绝不随仓分发 |
+
+```bash
+.venv/bin/python scripts/asr_cli.py setup --sensevoice
+bash scripts/start_voice_companion.sh
+```
+
+---
+
 ## 本地验证与实机基准
 
 ```bash
 cd macos && swift run NeuralIMETestRunner && cd ..
 .venv/bin/python scripts/verify_p0_privacy.py
 .venv/bin/python scripts/verify_p2.py
+.venv/bin/python scripts/verify_p3.py
 ```
 
 Apple Silicon M5（`arm64`）实机测量结果：
-- **守护进程内存占用（`phys_footprint`）**：约 `80–103 MB`
+- **守护进程内存占用（`phys_footprint`）**：约 `73–103 MB`
 - **外网连接审计**：`0` 个 IP 套接字（通过 `sandbox-exec (deny network*)` 断网沙箱校验）
-- **IPC + GPU 端到端解码延迟**：单音节 `~8–9 ms`、2 音节 `~11–20 ms`、12 音节整句 `~37 ms`
+- **IPC + GPU 端到端解码延迟**：单音节 `~8.5 ms`、2 音节 `~23 ms`、12 音节整句 `~35 ms`
 
 ---
 
@@ -126,3 +160,4 @@ Apple Silicon M5（`arm64`）实机测量结果：
 - 本项目源码采用 [MIT License](LICENSE) 开源。
 - 随仓分发的量化运行时模型（`models/neural_lm_distilled_mlx_q8.safetensors`）基于 `msime/pinyin-ime-reranker-25M`（`Apache-2.0`）与 `Qwen/Qwen3.5-4B`（`Apache-2.0`）蒸馏量化。
 - 词典编译工具链使用 `ime-utils`（`MIT`），并通过 `scripts/quickstart.sh` 在用户本地拉取 `iDvel/rime-ice`（`GPL-3.0`）词典进行编译。
+- 离线语音层参考并移植了 `J3n5en/voicekey`（`crates/wtlocal`，`Apache-2.0`）与 `k2-fsa/sherpa-onnx`（`Apache-2.0`）；厂商离线模型包仅按需下载至用户本机个人研究使用，不随仓库打包分发。

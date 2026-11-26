@@ -9,6 +9,7 @@ let package = Package(
     products: [
         .library(name: "NeuralIMECore", targets: ["NeuralIMECore"]),
         .executable(name: "NeuralIME", targets: ["NeuralIMEApp"]),
+        .executable(name: "NeuralVoice", targets: ["NeuralVoiceApp"]),
     ],
     targets: [
         .target(
@@ -24,6 +25,16 @@ let package = Package(
             linkerSettings: [
                 .linkedFramework("Cocoa"),
                 .linkedFramework("InputMethodKit"),
+                .linkedFramework("Carbon"),
+            ]
+        ),
+        .executableTarget(
+            name: "NeuralVoiceApp",
+            path: "Sources/NeuralVoiceApp",
+            swiftSettings: [.swiftLanguageMode(.v5)],
+            linkerSettings: [
+                .linkedFramework("Cocoa"),
+                .linkedFramework("AVFoundation"),
                 .linkedFramework("Carbon"),
             ]
         ),

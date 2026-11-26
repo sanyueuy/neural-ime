@@ -129,6 +129,40 @@ final class InputSessionCoordinator: NSObject {
         backend.reload()
     }
 
+    @objc func toggleLLMEnabled(_ sender: Any?) {
+        _ = sender
+        let cur = backend.getLLMStatus()
+        _ = backend.setLLMConfig(enabled: !cur.enabled, fix: nil, polish: nil, translate: nil)
+    }
+
+    @objc func toggleLLMFix(_ sender: Any?) {
+        _ = sender
+        let cur = backend.getLLMStatus()
+        _ = backend.setLLMConfig(enabled: nil, fix: !cur.fix, polish: nil, translate: nil)
+    }
+
+    @objc func toggleLLMPolish(_ sender: Any?) {
+        _ = sender
+        let cur = backend.getLLMStatus()
+        _ = backend.setLLMConfig(enabled: nil, fix: nil, polish: !cur.polish, translate: nil)
+    }
+
+    @objc func toggleLLMTranslate(_ sender: Any?) {
+        _ = sender
+        let cur = backend.getLLMStatus()
+        _ = backend.setLLMConfig(enabled: nil, fix: nil, polish: nil, translate: !cur.translate)
+    }
+
+    @objc func openLLMUsageReport(_ sender: Any?) {
+        _ = sender
+        let home = FileManager.default.homeDirectoryForCurrentUser.path
+        let reportURL = URL(fileURLWithPath: "\(home)/Library/Application Support/NeuralIME/llm_usage_report.txt")
+        if !FileManager.default.fileExists(atPath: reportURL.path) {
+            try? "Neural IME — 暂无 Gemini 发送记录（默认关闭）。\n".write(to: reportURL, atomically: true, encoding: .utf8)
+        }
+        NSWorkspace.shared.open(reportURL)
+    }
+
     func buildMenu() -> NSMenu {
         let m = NSMenu(title: "神经拼音")
         let fuzzyItem = NSMenuItem(
@@ -168,6 +202,41 @@ final class InputSessionCoordinator: NSObject {
         darkItem.target = self
         darkItem.state = followDark ? .on : .off
         m.addItem(darkItem)
+
+        m.addItem(NSMenuItem.separator())
+        let llmStatus = backend.getLLMStatus()
+        let aiMenuItem = NSMenuItem(title: "AI 增强 (gemini-3.8-flash)", action: nil, keyEquivalent: "")
+        let aiSub = NSMenu(title: "AI 增强")
+
+        let enItem = NSMenuItem(title: "启用 AI 增强总开关", action: #selector(toggleLLMEnabled(_:)), keyEquivalent: "")
+        enItem.target = self
+        enItem.state = llmStatus.enabled ? .on : .off
+        aiSub.addItem(enItem)
+
+        aiSub.addItem(NSMenuItem.separator())
+
+        let fixItem = NSMenuItem(title: "整句纠错 (Ctrl + ')", action: #selector(toggleLLMFix(_:)), keyEquivalent: "")
+        fixItem.target = self
+        fixItem.state = llmStatus.fix ? .on : .off
+        aiSub.addItem(fixItem)
+
+        let polItem = NSMenuItem(title: "表达润色 (Ctrl + \\)", action: #selector(toggleLLMPolish(_:)), keyEquivalent: "")
+        polItem.target = self
+        polItem.state = llmStatus.polish ? .on : .off
+        aiSub.addItem(polItem)
+
+        let trItem = NSMenuItem(title: "中英互译 (Ctrl + /)", action: #selector(toggleLLMTranslate(_:)), keyEquivalent: "")
+        trItem.target = self
+        trItem.state = llmStatus.translate ? .on : .off
+        aiSub.addItem(trItem)
+
+        aiSub.addItem(NSMenuItem.separator())
+        let logItem = NSMenuItem(title: "查看本地发送记录与月度统计...", action: #selector(openLLMUsageReport(_:)), keyEquivalent: "")
+        logItem.target = self
+        aiSub.addItem(logItem)
+
+        m.setSubmenu(aiSub, for: aiMenuItem)
+        m.addItem(aiMenuItem)
 
         m.addItem(NSMenuItem.separator())
         let reloadItem = NSMenuItem(

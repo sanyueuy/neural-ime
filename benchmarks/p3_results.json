@@ -1,0 +1,115 @@
+{
+  "check_a_default_off": {
+    "settings_default_off": true,
+    "daemon_blocked_when_off": true
+  },
+  "check_b_gemini_live": {
+    "fix": {
+      "in": "今天我们去公圆散步，顺便买点水国。",
+      "out": "今天我们去公园散步，顺便买点水果。",
+      "lat_ms": 3985.36
+    },
+    "polish": {
+      "in": "这个功能其实还挺好用的，就是希望速度能更快一点。",
+      "out": "这项功能确实很实用，如果响应速度能再快些就更好了。",
+      "lat_ms": 7781.92
+    },
+    "translate": {
+      "in": "这是一个完全离线运行的纯神经网络中文输入法。",
+      "out": "This is a pure neural network Chinese input method that runs completely offline.",
+      "lat_ms": 6073.17
+    },
+    "timeout_fallback": {
+      "ok": false,
+      "reason": "timeout",
+      "lat_ms": 31.47
+    },
+    "audit_log_mode": "0o600",
+    "usage_report_mode": "0o600",
+    "monthly_calls": 32,
+    "monthly_total_tokens": 1176
+  },
+  "check_c_offline_asr_benchmark": {
+    "sandbox_deny_network_passed": true,
+    "winner": "sensevoice_onnx",
+    "engines": {
+      "wtlocal_mlx": {
+        "cer_pct": 29.27,
+        "p50_ms": 14.24,
+        "mean_ms": 16.21,
+        "mean_rtf": 0.0044,
+        "samples": [
+          {
+            "ref": "今天天气真不错，我们去公园散步吧。",
+            "hyp": "今天天气真不错，去中园散步吧。",
+            "lat_ms": 10.82,
+            "dur_s": 3.85
+          },
+          {
+            "ref": "人工智能大模型可以在本地离线运行。",
+            "hyp": "中智能模型可以在本地离线运行。",
+            "lat_ms": 12.19,
+            "dur_s": 3.46
+          },
+          {
+            "ref": "请帮我把这段文字稍微润色一下。",
+            "hyp": "帮我把这段文字稍微润色一下。",
+            "lat_ms": 14.24,
+            "dur_s": 3.15
+          },
+          {
+            "ref": "苹果芯片的统一内存架构非常适合端侧推理。",
+            "hyp": "统一内。",
+            "lat_ms": 20.51,
+            "dur_s": 4.27
+          },
+          {
+            "ref": "下午三点半我们在会议室讨论输入法架构。",
+            "hyp": "下午三点半，我们在会议室讨论输入化架构。",
+            "lat_ms": 23.29,
+            "dur_s": 3.69
+          }
+        ]
+      },
+      "sensevoice_onnx": {
+        "cer_pct": 7.32,
+        "p50_ms": 43.8,
+        "mean_ms": 44.38,
+        "mean_rtf": 0.0121,
+        "samples": [
+          {
+            "ref": "今天天气真不错，我们去公园散步吧。",
+            "hyp": "今天天气真不错，我们去公原散步吧。",
+            "lat_ms": 45.85,
+            "dur_s": 3.85
+          },
+          {
+            "ref": "人工智能大模型可以在本地离线运行。",
+            "hyp": "人工智能叫模型，所以在本地离线运行。",
+            "lat_ms": 42.72,
+            "dur_s": 3.46
+          },
+          {
+            "ref": "请帮我把这段文字稍微润色一下。",
+            "hyp": "请帮我把这段文字稍微润色一下。",
+            "lat_ms": 39.45,
+            "dur_s": 3.15
+          },
+          {
+            "ref": "苹果芯片的统一内存架构非常适合端侧推理。",
+            "hyp": "苹果芯片的统一内存架构非常适合多侧推移。",
+            "lat_ms": 50.06,
+            "dur_s": 4.27
+          },
+          {
+            "ref": "下午三点半我们在会议室讨论输入法架构。",
+            "hyp": "下午3点半，我们在会议室讨论输入法架构。",
+            "lat_ms": 43.8,
+            "dur_s": 3.69
+          }
+        ]
+      }
+    }
+  },
+  "check_d_builds_and_privacy": "ALL_PASSED"
+}

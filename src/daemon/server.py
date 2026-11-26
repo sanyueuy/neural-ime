@@ -66,7 +66,26 @@ class NeuralIMEDaemon:
         self.last_activity = time.monotonic()
 
         if op == "ping":
-            return {"ok": True, "version": "0.3.1-p2"}
+            return {"ok": True, "version": "0.4.0-p3"}
+
+        if op == "llm_enhance":
+            mode = str(req.get("mode", "fix"))
+            text = str(req.get("text", ""))
+            with self.lock:
+                llm_cfg = self.cfg.get("llm", {})
+                if not llm_cfg.get("enabled", False):
+                    return {"ok": False, "reason": "disabled", "text": text}
+                if not llm_cfg.get("tasks", {}).get(mode, False):
+                    return {"ok": False, "reason": "task_disabled", "text": text}
+                cfg_snap = json.loads(json.dumps(self.cfg))
+            from llm.gemini_enhancer import enhance_text
+
+            return enhance_text(
+                mode=mode,
+                text=text,
+                cfg=cfg_snap,
+                timeout_ms=req.get("timeout_ms"),
+            )
 
         with self.lock:
             if op == "decode":
@@ -117,6 +136,37 @@ class NeuralIMEDaemon:
                 self.user_lexicon.load()
                 self.decoder = self._make_decoder()
                 return {"ok": True}
+
+            if op == "llm_status":
+                llm = self.cfg.get("llm", {})
+                tasks = llm.get("tasks", {})
+                return {
+                    "ok": True,
+                    "enabled": bool(llm.get("enabled", False)),
+                    "model": str(llm.get("model", "gemini-3.8-flash")),
+                    "fix": bool(tasks.get("fix", False)),
+                    "polish": bool(tasks.get("polish", False)),
+                    "translate": bool(tasks.get("translate", False)),
+                }
+
+            if op == "llm_set_config":
+                llm = self.cfg.setdefault("llm", {})
+                tasks = llm.setdefault("tasks", {"fix": False, "polish": False, "translate": False})
+                if "enabled" in req and req["enabled"] is not None:
+                    llm["enabled"] = bool(req["enabled"])
+                for k in ("fix", "polish", "translate"):
+                    if k in req and req[k] is not None:
+                        tasks[k] = bool(req[k])
+                tmp_cfg = SETTINGS_PATH.with_suffix(".json.tmp")
+                tmp_cfg.write_text(json.dumps(self.cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                os.replace(tmp_cfg, SETTINGS_PATH)
+                return {
+                    "ok": True,
+                    "enabled": bool(llm.get("enabled", False)),
+                    "fix": bool(tasks.get("fix", False)),
+                    "polish": bool(tasks.get("polish", False)),
+                    "translate": bool(tasks.get("translate", False)),
+                }
 
             return {"ok": False, "error": "unknown_op"}
 
