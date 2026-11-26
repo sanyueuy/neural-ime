@@ -1,43 +1,43 @@
-# Neural IME («神经拼音»)
+# 神经拼音（Neural IME）
 
 <p align="center">
-  <img src="docs/assets/app_icon.png" width="112" alt="Neural IME App Icon" />
+  <img src="docs/assets/app_icon.png" width="112" alt="神经拼音 App 图标" />
 </p>
 
-A **privacy-first, 100% offline-capable** macOS Chinese Pinyin input method engineered for **Apple Silicon (`arm64`)**.
+专为 **Apple Silicon（`arm64`）** 打造的**隐私优先、100% 离线可用** macOS 原生中文全拼输入法。
 
-Zero N-gram statistical language models: Pinyin-to-Hanzi constraints are read via zero-copy `mmap` binary tables (`NIMELEX2`), while candidate scoring and whole-sentence decoding run on **Apple GPU Neural Accelerators via MLX** using an 8-bit quantized 25M-parameter Transformer distilled from `Qwen/Qwen3.5-4B`.
+彻底抛弃传统 N-gram 统计语言模型：拼音-汉字约束仅通过零拷贝 `mmap` 二进制表（`NIMELEX2`）读取，候选重排与整句解码全部在 **Apple GPU 神经网络加速器（MLX）** 上完成，底层采用基于 `Qwen/Qwen3.5-4B` 蒸馏量化的 25M 8-bit Transformer 模型。
 
 <p align="center">
-  <img src="docs/assets/preview_light.png" width="420" alt="Light Editor Preview" />
+  <img src="docs/assets/preview_light.png" width="420" alt="浅色编辑器候选框预览" />
   &nbsp;&nbsp;
-  <img src="docs/assets/preview_dark.png" width="420" alt="Dark Editor Preview" />
+  <img src="docs/assets/preview_dark.png" width="420" alt="深色编辑器候选框预览" />
 </p>
 
 ---
 
-## Highlights
+## 核心特性
 
-- **Pure-Neural M5 / Apple Silicon Decoding (`MLX`)**: Batched KV-cached GPU beam search with 1-byte dictionary tier priors (`NIMELEX2`), archaic reading filtering, and over-split syllable penalties.
-- **100% Offline & Zero Telemetry**: Listens strictly on a local `AF_UNIX` socket (`~/Library/Application Support/NeuralIME/engine.sock`, mode `0600`). Verified `0` IPv4/IPv6/TCP/UDP sockets (`lsof -nP`), zero cloud sync, and zero keystroke logging.
-- **Zero Extra macOS Permissions**: Standard `InputMethodKit` bundle (`~/Library/Input Methods/NeuralIME.app`) — no Accessibility, Microphone, or Bluetooth permissions requested.
-- **Online Personal Learning & One-Key Forget**:
-  - `O(1)` incremental local learning in `data/user/user_lexicon.json` with 90-day time decay.
-  - Segmented prefix selection (e.g. pick `流形` then `解耦`) automatically synthesizes and learns new compound words (`流形解耦`).
-  - `Ctrl + Backspace` immediately suppresses an unwanted candidate locally.
-- **Native macOS Chinese/English Switching**: Supports `CapsLock`, `Ctrl + Space`, and `Globe` natively (`TICapsLockLanguageSwitchCapable = true`), plus `Ctrl + ;` English-typo rescue (`nixiangchulaide` → `逆向出来的`).
-- **Pure White + iPhone 17 Sage UI**: Compact single-row candidate ribbon styled in `#FFFFFF` and desaturated Sage (`#A9B689` / `#DCE3CE`) with `PingFangSC-Light` / `Regular` typography.
+- **纯神经网络解码（Apple Silicon MLX）**：批量 KV-Cache GPU 束搜索（Beam Search），结合 1 字节词频分档先验（`NIMELEX2`）、古僻异读过滤与音节碎切惩罚，兼顾整句准确率与候选纯净度。
+- **100% 离线与零遥测**：守护进程仅监听本地 `AF_UNIX` 套接字（`~/Library/Application Support/NeuralIME/engine.sock`，权限 `0600`）。经 `lsof -nP` 实测 `0` 个 IPv4/IPv6/TCP/UDP 网络套接字，无任何云端同步与按键日志。
+- **零额外系统权限**：标准 macOS `InputMethodKit` 应用包（`~/Library/Input Methods/NeuralIME.app`），不申请辅助功能、麦克风或蓝牙权限。
+- **本地实时越用越懂你 & 一键踢词**：
+  - 本地 `data/user/user_lexicon.json` 支持 `O(1)` 增量在线学习与 90 天时间衰减。
+  - **分段选词自动组新词**：例如先选 `流形` 再选 `解耦`，上屏后自动合成并记住新词 `流形解耦`。
+  - **一键忘词**：高亮任意不想要的候选词按下 `Ctrl + Backspace`，立即在本地屏蔽。
+- **遵循 macOS 原生中英切换**：原生支持 `CapsLock` / `Ctrl + Space` / `Globe` 切换（`TICapsLockLanguageSwitchCapable = true`），并附带 `Ctrl + ;` 英文误打一键救回中文（如 `nixiangchulaide` → `逆向出来的`）。
+- **纯白 + iPhone 17 鼠尾草绿极简 UI**：紧凑单行悬浮候选条，采用纯白 `#FFFFFF` 底板与低饱和鼠尾草绿（`#A9B689` / `#DCE3CE`）高亮胶囊，搭配细体 `PingFangSC-Light` / `Regular` 排版。
 
 ---
 
-## Quick Start (Apple Silicon macOS)
+## 快速开始（Apple Silicon macOS）
 
-### Prerequisites
-- macOS on Apple Silicon (`arm64`)
-- Xcode Command Line Tools (`xcode-select --install`, Swift 6+)
-- Python 3.12+ (or `uv`)
+### 环境要求
+- Apple Silicon Mac（`arm64`）
+- Xcode Command Line Tools（`xcode-select --install`，Swift 6+）
+- Python 3.12+（或 `uv`）
 
-### One-Command Install
+### 一键安装
 
 ```bash
 git clone https://github.com/sanyueuy/neural-ime.git
@@ -45,58 +45,58 @@ cd neural-ime
 bash scripts/quickstart.sh
 ```
 
-`quickstart.sh` will:
-1. Create `.venv` and install `mlx`, `safetensors`, `numpy`, and `ime-utils`.
-2. Download open-source `rime-ice` dictionaries (`8105.dict.yaml` + `base.dict.yaml`) and compile `data/lexicon/lexicon.bin` locally.
-3. Build `NeuralIME.app` (`arm64`), sign & install it to `~/Library/Input Methods/NeuralIME.app`, start the local LaunchAgent daemon (`io.github.neuralime.daemon`), and register **神经拼音** in macOS.
+`quickstart.sh` 会自动完成以下步骤：
+1. 创建 `.venv` 并安装 `mlx`、`safetensors`、`numpy`、`ime-utils`。
+2. 拉取开源 `rime-ice` 词典（`8105.dict.yaml` + `base.dict.yaml`）并在本地编译生成 `data/lexicon/lexicon.bin`。
+3. 以 `arm64` 原生编译 `NeuralIME.app`，完成签名并安装至 `~/Library/Input Methods/NeuralIME.app`，启动后台 LaunchAgent 守护进程（`io.github.neuralime.daemon`），并向 macOS 注册「**神经拼音**」。
 
-Then enable it in **System Settings → Keyboard → Input Sources → Edit → `+` → Chinese, Simplified → 神经拼音**.
+安装完成后，前往 **系统设置 → 键盘 → 输入法 → 编辑 → `+` → 简体中文 → 神经拼音** 添加即可使用。
 
 ---
 
-## Architecture
+## 系统架构
 
 ```text
-macOS Apps ──(IMKTextInput)──▶ NeuralIME.app (Native arm64 Swift, ~/Library/Input Methods/)
-                                 │  Single shared NSPanel candidate window
-                                 │  No Microphone / Bluetooth / Accessibility permissions
+macOS 应用 ──(IMKTextInput)──▶ NeuralIME.app (原生 arm64 Swift, ~/Library/Input Methods/)
+                                 │  单共享 NSPanel 悬浮候选框
+                                 │  零辅助功能 / 麦克风 / 蓝牙权限
                                  ▼
-                         AF_UNIX Socket (0600, ZERO IP sockets)
+                         AF_UNIX 本地套接字 (0600，0 个 IP 套接字)
                          ~/Library/Application Support/NeuralIME/engine.sock
                                  │
                                  ▼
-                         LaunchAgent Daemon (src/daemon/server.py)
-                                 ├─ ConstraintTrie (data/lexicon/lexicon.bin, zero-copy mmap NIMELEX2)
-                                 ├─ UserLexicon (data/user/user_lexicon.json, O(1) + 90d decay)
-                                 └─ MLXCharLM (Apple Silicon GPU, 8x448 8-bit quantized)
+                         LaunchAgent 守护进程 (src/daemon/server.py)
+                                 ├─ ConstraintTrie (data/lexicon/lexicon.bin, 零拷贝 mmap NIMELEX2)
+                                 ├─ UserLexicon (data/user/user_lexicon.json, O(1) + 90 天衰减)
+                                 └─ MLXCharLM (Apple Silicon GPU, 8x448 8-bit 量化模型)
 ```
 
 ---
 
-## Hotkeys («神经拼音»)
+## 快捷键说明
 
-| Action | Shortcut / Key | Behavior |
+| 功能 | 快捷键 | 行为说明 |
 | :--- | :--- | :--- |
-| **Select & Commit** | `Space` or `1`–`5` | Commits highlighted/numbered candidate; partial prefix selection locks prefix and continues decoding remainder, auto-synthesizing new compound words on completion |
-| **Forget Highlighted Word** | `Ctrl + Backspace` | Immediately deletes and suppresses the highlighted candidate locally |
-| **English-Typo Rescue** | `Ctrl + ;` | Converts accidental unswitched English keystrokes before cursor (e.g. `nixiangchulaide`) back into Chinese candidates |
-| **Chinese / English Toggle** | macOS Native (`CapsLock` / `Ctrl + Space` / `Globe`) | Uses native macOS input-source switching (`TICapsLockLanguageSwitchCapable`) |
-| **Commit Raw ASCII** | `Return` / `Enter` | Commits raw typed letters directly without conversion |
-| **Page / Navigate** | `-` / `=` or Arrow keys | Pages through candidates or moves highlight |
-| **Cancel Composition** | `Escape` | Clears preedit and hides candidate panel |
+| **选词上屏** | `Space` 或 `1`–`5` | 上屏当前高亮或对应编号的候选；若仅选择前缀，会锁定前缀并继续解码剩余拼音，完成后自动合成新词 |
+| **遗忘/屏蔽候选词** | `Ctrl + Backspace` | 立即从本地删除并屏蔽当前高亮的候选词 |
+| **英文误打救回** | `Ctrl + ;` | 将光标前未切换输入法误打的拼音（如 `nixiangchulaide`）直接转为中文候选 |
+| **中英切换** | 系统原生（`CapsLock` / `Ctrl + Space` / `Globe`） | 使用 macOS 原生输入法切换（`TICapsLockLanguageSwitchCapable`） |
+| **原始字母上屏** | `Return` / `Enter` | 直接将输入缓冲区中的原始英文字符上屏 |
+| **翻页 / 移动高亮** | `-` / `=` 或方向键 | 翻页查看候选词或移动高亮选项 |
+| **取消输入** | `Escape` | 清空输入缓冲并隐藏候选框 |
 
 ---
 
-## Cell Lexicons & Personal Dictionary CLI
+## 细胞词库与个人词典 CLI
 
-You can import `.scel` / `.bdict` / `.qcel` / `.qpyd` / `.uwl` cell lexicons locally or roll back to a previous `lexicon.bin` snapshot at any time:
+支持随时在本地导入 `.scel` / `.bdict` / `.qcel` / `.qpyd` / `.uwl` 细胞词库，或一键回滚至上一个 `lexicon.bin` 快照：
 
 ```bash
 .venv/bin/python scripts/lexicon_cli.py build --cells path/to/domain.scel
 .venv/bin/python scripts/lexicon_cli.py rollback
 ```
 
-Export, import, or forget personal entries locally:
+导出、导入或手动屏蔽个人词库词条：
 
 ```bash
 .venv/bin/python scripts/user_dict_cli.py export my_backup.tsv
@@ -106,9 +106,7 @@ Export, import, or forget personal entries locally:
 
 ---
 
-## Verification & Benchmarks
-
-Run the Swift session test suite, privacy sandbox check, and end-to-end daemon audit:
+## 本地验证与实机基准
 
 ```bash
 cd macos && swift run NeuralIMETestRunner && cd ..
@@ -116,15 +114,15 @@ cd macos && swift run NeuralIMETestRunner && cd ..
 .venv/bin/python scripts/verify_p2.py
 ```
 
-Measured on Apple Silicon M5 (`arm64`):
-- **Daemon Memory (`phys_footprint`)**: `~80 MB` idle
-- **Outbound Network Sockets**: `0` (`sandbox-exec (deny network*)` verified)
-- **IPC + GPU Decode Latency**: `~8–9 ms` (1-syllable), `~11–20 ms` (2-syllable), `~37 ms` (12-syllable whole sentence)
+Apple Silicon M5（`arm64`）实机测量结果：
+- **守护进程内存占用（`phys_footprint`）**：约 `80–103 MB`
+- **外网连接审计**：`0` 个 IP 套接字（通过 `sandbox-exec (deny network*)` 断网沙箱校验）
+- **IPC + GPU 端到端解码延迟**：单音节 `~8–9 ms`、2 音节 `~11–20 ms`、12 音节整句 `~37 ms`
 
 ---
 
-## License & Acknowledgements
+## 开源协议与致谢
 
-- Project source code is licensed under the [MIT License](LICENSE).
-- Distilled runtime weights (`models/neural_lm_distilled_mlx_q8.safetensors`) are derived from `msime/pinyin-ime-reranker-25M` (`Apache-2.0`) and `Qwen/Qwen3.5-4B` (`Apache-2.0`).
-- Dictionary compilation uses `ime-utils` (`MIT`) and downloads `iDvel/rime-ice` (`GPL-3.0`) locally via `scripts/quickstart.sh`.
+- 本项目源码采用 [MIT License](LICENSE) 开源。
+- 随仓分发的量化运行时模型（`models/neural_lm_distilled_mlx_q8.safetensors`）基于 `msime/pinyin-ime-reranker-25M`（`Apache-2.0`）与 `Qwen/Qwen3.5-4B`（`Apache-2.0`）蒸馏量化。
+- 词典编译工具链使用 `ime-utils`（`MIT`），并通过 `scripts/quickstart.sh` 在用户本地拉取 `iDvel/rime-ice`（`GPL-3.0`）词典进行编译。
