@@ -74,6 +74,11 @@ else
 fi
 
 echo "[5/5] Registering NeuralIME input source in macOS..."
+CACHE_ROOT="$(getconf DARWIN_USER_CACHE_DIR 2>/dev/null || true)"
+if [ -n "$CACHE_ROOT" ] && [ -d "$CACHE_ROOT" ]; then
+    rm -f "$CACHE_ROOT"/com.apple.Keyboard-Settings.extension/com.apple.IntlDataCache* 2>/dev/null || true
+    find "$CACHE_ROOT" -maxdepth 2 -name "com.apple.IntlDataCache*" -delete 2>/dev/null || true
+fi
 swift "$ROOT/scripts/register_input_source.swift"
-killall TextInputMenuAgent TextInputSwitcher 2>/dev/null || true
+killall KeyboardSettings TextInputMenuAgent TextInputSwitcher 2>/dev/null || true
 echo "INSTALL_P2_DONE"
