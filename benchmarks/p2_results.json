@@ -1,0 +1,45 @@
+{
+  "binary_and_sign": {
+    "archs": "arm64",
+    "is_native_arm64": true,
+    "codesign_ok": true
+  },
+  "tis_registration": {
+    "stdout": "TISRegisterInputSource: 0\nID: io.github.neuralime.inputmethod.NeuralIME | Name: 神经拼音 | enableStatus: 0 | Enabled: false | iconURL: ~/Library/Input Methods/NeuralIME.app/Contents/Resources/MenuIconTemplate.pdf\nID: io.github.neuralime.inputmethod.NeuralIME.pinyin | Name: 神经拼音 | enableStatus: 0 | Enabled: true | iconURL: ~/Library/Input Methods/NeuralIME.app/Contents/Resources/MenuIconTemplate.pdf\nkTISPropertyInputSourceIsEnabled: true",
+    "registered_and_enabled": true
+  },
+  "daemon_audit": {
+    "daemon_pid": 43858,
+    "socket_mode": "0o600",
+    "ip_socket_count": 0,
+    "ip_sockets": [],
+    "phys_footprint_mb": 103.0
+  },
+  "ipc_latency_benchmark": {
+    "1_syl": {
+      "p50_ms": 9.74,
+      "p95_ms": 12.56,
+      "top1": "你",
+      "has_prefix_candidates": false
+    },
+    "2_syl": {
+      "p50_ms": 22.5,
+      "p95_ms": 45.61,
+      "top1": "你好",
+      "has_prefix_candidates": true
+    },
+    "4_syl": {
+      "p50_ms": 8.25,
+      "p95_ms": 15.13,
+      "top1": "神经网",
+      "has_prefix_candidates": true
+    },
+    "12_syl": {
+      "p50_ms": 37.52,
+      "p95_ms": 121.63,
+      "top1": "你想出来的模型可以运行吗",
+      "has_prefix_candidates": true
+    }
+  },
+  "doubao_reference_mb": 148.0
+}

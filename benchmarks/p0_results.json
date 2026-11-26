@@ -1,0 +1,534 @@
+{
+  "lexicon_baseline": {
+    "model": "lexicon_only_no_neural",
+    "top1_acc": 52.0,
+    "cer_pct": 22.05
+  },
+  "base_neural": {
+    "model": "msime_base_25M_mlx_m5",
+    "top1_acc": 70.0,
+    "top3_acc": 74.0,
+    "cer_pct": 11.18,
+    "latency_ms": {
+      "p50": 316.31,
+      "p95": 1250.91,
+      "mean": 420.01
+    },
+    "by_category": {
+      "context_homophone": {
+        "count": 15,
+        "top1_acc": 73.33,
+        "top3_acc": 80.0,
+        "cer_pct": 19.35,
+        "p50_ms": 5.4,
+        "mean_ms": 23.48
+      },
+      "whole_sentence": {
+        "count": 20,
+        "top1_acc": 90.0,
+        "top3_acc": 95.0,
+        "cer_pct": 1.83,
+        "p50_ms": 783.06,
+        "mean_ms": 831.44
+      },
+      "jianpin": {
+        "count": 10,
+        "top1_acc": 20.0,
+        "top3_acc": 20.0,
+        "cer_pct": 63.16,
+        "p50_ms": 112.65,
+        "mean_ms": 135.52
+      },
+      "english_typo_rescue": {
+        "count": 5,
+        "top1_acc": 80.0,
+        "top3_acc": 80.0,
+        "cer_pct": 5.88,
+        "p50_ms": 565.76,
+        "mean_ms": 532.85
+      }
+    },
+    "samples": [
+      {
+        "id": "A01",
+        "pinyin": "suanli",
+        "context": "我们在做模型量化和",
+        "target": "算力",
+        "pred1": "算力",
+        "top3": [
+          "算力",
+          "苏安利",
+          "苏安丽"
+        ],
+        "lat_ms": 83.5,
+        "hit1": true
+      },
+      {
+        "id": "A02",
+        "pinyin": "shili",
+        "context": "请给我一个具体的代码",
+        "target": "示例",
+        "pred1": "实力",
+        "top3": [
+          "实力",
+          "失利",
+          "室里"
+        ],
+        "lat_ms": 123.23,
+        "hit1": false
+      },
+      {
+        "id": "A03",
+        "pinyin": "shili",
+        "context": "他去医院检查眼睛的",
+        "target": "视力",
+        "pred1": "实力",
+        "top3": [
+          "实力",
+          "势力",
+          "事例"
+        ],
+        "lat_ms": 19.52,
+        "hit1": false
+      },
+      {
+        "id": "A04",
+        "pinyin": "xielou",
+        "context": "这段程序的内存发生了严重",
+        "target": "泄漏",
+        "pred1": "泄露",
+        "top3": [
+          "泄露",
+          "泄漏",
+          "谢喽"
+        ],
+        "lat_ms": 43.28,
+        "hit1": false
+      },
+      {
+        "id": "A05",
+        "pinyin": "xielou",
+        "context": "绝对不能把商业机密向外",
+        "target": "泄露",
+        "pred1": "泄露",
+        "top3": [
+          "泄露",
+          "泄漏",
+          "谢喽"
+        ],
+        "lat_ms": 13.45,
+        "hit1": true
+      },
+      {
+        "id": "A06",
+        "pinyin": "jiasuqi",
+        "context": "苹果芯片内置的神经网络",
+        "target": "加速器",
+        "pred1": "加速器",
+        "top3": [
+          "加速器",
+          "加速其",
+          "加速启"
+        ],
+        "lat_ms": 24.09,
+        "hit1": true
+      },
+      {
+        "id": "A07",
+        "pinyin": "riji",
+        "context": "每天坚持写",
+        "target": "日记",
+        "pred1": "日记",
+        "top3": [
+          "日记",
+          "日籍"
+        ],
+        "lat_ms": 2.59,
+        "hit1": true
+      },
+      {
+        "id": "A08",
+        "pinyin": "rizhi",
+        "context": "这个系统的安全",
+        "target": "日志",
+        "pred1": "日志",
+        "top3": [
+          "日志",
+          "日值",
+          "日至"
+        ],
+        "lat_ms": 2.86,
+        "hit1": true
+      },
+      {
+        "id": "A09",
+        "pinyin": "baocun",
+        "context": "我已经把配置文件",
+        "target": "保存",
+        "pred1": "保存",
+        "top3": [
+          "保存"
+        ],
+        "lat_ms": 15.1,
+        "hit1": true
+      },
+      {
+        "id": "A10",
+        "pinyin": "yinsi",
+        "context": "他非常重视个人",
+        "target": "隐私",
+        "pred1": "隐私",
+        "top3": [
+          "隐私",
+          "因私",
+          "银丝"
+        ],
+        "lat_ms": 4.0,
+        "hit1": true
+      },
+      {
+        "id": "A13",
+        "pinyin": "zhongxin",
+        "context": "这个问题需要",
+        "target": "重新",
+        "pred1": "中心",
+        "top3": [
+          "中心",
+          "重心",
+          "衷心"
+        ],
+        "lat_ms": 4.54,
+        "hit1": false
+      },
+      {
+        "id": "B01",
+        "pinyin": "nixiangchulaidemoxingkeyifangzaishenjingwangluojiasuqiyunxingma",
+        "context": "",
+        "target": "逆向出来的模型可以放在神经网络加速器运行吗",
+        "pred1": "你想出来的模型可以放在神经网络加速器运行吗",
+        "top3": [
+          "你想出来的模型可以放在神经网络加速器运行吗",
+          "你想出来的模型可以放在神经网络加速器运行么",
+          "你想出来的模型可以放在神经网络加速器运行嘛"
+        ],
+        "lat_ms": 1549.96,
+        "hit1": false
+      },
+      {
+        "id": "B20",
+        "pinyin": "haohaozhunbeimingtiandeyanshi",
+        "context": "",
+        "target": "好好准备明天的演示",
+        "pred1": "好好准备明天的延时",
+        "top3": [
+          "好好准备明天的延时",
+          "好好准备明天的演示",
+          "好好准备明天的演什"
+        ],
+        "lat_ms": 586.85,
+        "hit1": false
+      },
+      {
+        "id": "C01",
+        "pinyin": "nxcld",
+        "context": "",
+        "target": "逆向出来的",
+        "pred1": "你想出来的",
+        "top3": [
+          "你想出来的",
+          "那些出来的",
+          "你下次来的"
+        ],
+        "lat_ms": 305.09,
+        "hit1": false
+      },
+      {
+        "id": "C03",
+        "pinyin": "zyzds",
+        "context": "",
+        "target": "最重要的是",
+        "pred1": "这样真的是",
+        "top3": [
+          "这样真的是",
+          "这样做的事",
+          "这一直都是"
+        ],
+        "lat_ms": 316.31,
+        "hit1": false
+      }
+    ]
+  },
+  "distilled_neural": {
+    "model": "qwen3.5_distilled_25M_mlx_m5",
+    "top1_acc": 70.0,
+    "top3_acc": 74.0,
+    "cer_pct": 11.18,
+    "latency_ms": {
+      "p50": 316.74,
+      "p95": 1197.67,
+      "mean": 412.76
+    },
+    "by_category": {
+      "context_homophone": {
+        "count": 15,
+        "top1_acc": 73.33,
+        "top3_acc": 80.0,
+        "cer_pct": 19.35,
+        "p50_ms": 4.7,
+        "mean_ms": 8.94
+      },
+      "whole_sentence": {
+        "count": 20,
+        "top1_acc": 90.0,
+        "top3_acc": 95.0,
+        "cer_pct": 1.83,
+        "p50_ms": 788.05,
+        "mean_ms": 825.72
+      },
+      "jianpin": {
+        "count": 10,
+        "top1_acc": 20.0,
+        "top3_acc": 20.0,
+        "cer_pct": 63.16,
+        "p50_ms": 113.01,
+        "mean_ms": 135.44
+      },
+      "english_typo_rescue": {
+        "count": 5,
+        "top1_acc": 80.0,
+        "top3_acc": 80.0,
+        "cer_pct": 5.88,
+        "p50_ms": 540.39,
+        "mean_ms": 527.02
+      }
+    },
+    "samples": [
+      {
+        "id": "A01",
+        "pinyin": "suanli",
+        "context": "我们在做模型量化和",
+        "target": "算力",
+        "pred1": "算力",
+        "top3": [
+          "算力",
+          "苏安利",
+          "苏安丽"
+        ],
+        "lat_ms": 40.36,
+        "hit1": true
+      },
+      {
+        "id": "A02",
+        "pinyin": "shili",
+        "context": "请给我一个具体的代码",
+        "target": "示例",
+        "pred1": "实力",
+        "top3": [
+          "实力",
+          "室里",
+          "失利"
+        ],
+        "lat_ms": 9.5,
+        "hit1": false
+      },
+      {
+        "id": "A03",
+        "pinyin": "shili",
+        "context": "他去医院检查眼睛的",
+        "target": "视力",
+        "pred1": "实力",
+        "top3": [
+          "实力",
+          "势力",
+          "事例"
+        ],
+        "lat_ms": 9.14,
+        "hit1": false
+      },
+      {
+        "id": "A04",
+        "pinyin": "xielou",
+        "context": "这段程序的内存发生了严重",
+        "target": "泄漏",
+        "pred1": "泄露",
+        "top3": [
+          "泄露",
+          "泄漏",
+          "谢喽"
+        ],
+        "lat_ms": 10.58,
+        "hit1": false
+      },
+      {
+        "id": "A05",
+        "pinyin": "xielou",
+        "context": "绝对不能把商业机密向外",
+        "target": "泄露",
+        "pred1": "泄露",
+        "top3": [
+          "泄露",
+          "泄漏",
+          "谢喽"
+        ],
+        "lat_ms": 10.66,
+        "hit1": true
+      },
+      {
+        "id": "A06",
+        "pinyin": "jiasuqi",
+        "context": "苹果芯片内置的神经网络",
+        "target": "加速器",
+        "pred1": "加速器",
+        "top3": [
+          "加速器",
+          "加速其",
+          "加速起"
+        ],
+        "lat_ms": 21.63,
+        "hit1": true
+      },
+      {
+        "id": "A07",
+        "pinyin": "riji",
+        "context": "每天坚持写",
+        "target": "日记",
+        "pred1": "日记",
+        "top3": [
+          "日记",
+          "日籍"
+        ],
+        "lat_ms": 2.44,
+        "hit1": true
+      },
+      {
+        "id": "A08",
+        "pinyin": "rizhi",
+        "context": "这个系统的安全",
+        "target": "日志",
+        "pred1": "日志",
+        "top3": [
+          "日志",
+          "日值",
+          "日至"
+        ],
+        "lat_ms": 2.93,
+        "hit1": true
+      },
+      {
+        "id": "A09",
+        "pinyin": "baocun",
+        "context": "我已经把配置文件",
+        "target": "保存",
+        "pred1": "保存",
+        "top3": [
+          "保存"
+        ],
+        "lat_ms": 2.2,
+        "hit1": true
+      },
+      {
+        "id": "A10",
+        "pinyin": "yinsi",
+        "context": "他非常重视个人",
+        "target": "隐私",
+        "pred1": "隐私",
+        "top3": [
+          "隐私",
+          "因私",
+          "银丝"
+        ],
+        "lat_ms": 4.04,
+        "hit1": true
+      },
+      {
+        "id": "A13",
+        "pinyin": "zhongxin",
+        "context": "这个问题需要",
+        "target": "重新",
+        "pred1": "中心",
+        "top3": [
+          "中心",
+          "重心",
+          "衷心"
+        ],
+        "lat_ms": 4.58,
+        "hit1": false
+      },
+      {
+        "id": "B01",
+        "pinyin": "nixiangchulaidemoxingkeyifangzaishenjingwangluojiasuqiyunxingma",
+        "context": "",
+        "target": "逆向出来的模型可以放在神经网络加速器运行吗",
+        "pred1": "你想出来的模型可以放在神经网络加速器运行吗",
+        "top3": [
+          "你想出来的模型可以放在神经网络加速器运行吗",
+          "你想出来的模型可以放在神经网络加速器运行么",
+          "你想出来的模型可以放在神经网络加速器运行嘛"
+        ],
+        "lat_ms": 1537.59,
+        "hit1": false
+      },
+      {
+        "id": "B20",
+        "pinyin": "haohaozhunbeimingtiandeyanshi",
+        "context": "",
+        "target": "好好准备明天的演示",
+        "pred1": "好好准备明天的延时",
+        "top3": [
+          "好好准备明天的延时",
+          "好好准备明天的演示",
+          "好好准备明天的演什"
+        ],
+        "lat_ms": 599.38,
+        "hit1": false
+      },
+      {
+        "id": "C01",
+        "pinyin": "nxcld",
+        "context": "",
+        "target": "逆向出来的",
+        "pred1": "你想出来的",
+        "top3": [
+          "你想出来的",
+          "那些出来的",
+          "你下次来的"
+        ],
+        "lat_ms": 307.46,
+        "hit1": false
+      },
+      {
+        "id": "C03",
+        "pinyin": "zyzds",
+        "context": "",
+        "target": "最重要的是",
+        "pred1": "这样真的是",
+        "top3": [
+          "这样真的是",
+          "这样做的事",
+          "这一重点是"
+        ],
+        "lat_ms": 316.74,
+        "hit1": false
+      }
+    ]
+  },
+  "backend_microbenchmark": {
+    "mlx_m5_gpu_full_seq_ms": 1.495,
+    "mlx_m5_gpu_kv_step_ms": 0.795,
+    "onnx_coreml_seq64_ms": 10.326,
+    "onnx_coreml_seq64_ms_providers": [
+      "CoreMLExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "onnx_cpu_seq64_ms": 9.66,
+    "onnx_cpu_seq64_ms_providers": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "memory_footprint": {
+    "pid": 37530,
+    "phys_footprint_mb": 90.0,
+    "raw_excerpt": "    phys_footprint: 90 MB\n    phys_footprint_peak: 90 MB"
+  },
+  "doubao_reference_footprint_mb": 148.0
+}

@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+macos/.build/
+
+# Strictly ignore all personal dictionaries & local imports anywhere in tree
+data/user/
+src/data/
+**/user_lexicon.json
+**/doubao_imported.tsv
+**/usr.dat
+
+# Raw GPL-3.0 dictionaries & locally compiled binary lexicon (built via scripts/quickstart.sh)
+data/raw_open/
+data/lexicon/*.bin
+data/lexicon/*.tsv
+data/lexicon/backups/
+data/lexicon/import_report.json
+
+# Keep only the 26.5MB Apache-2.0 distilled MLX Q8 runtime checkpoint in Git
+models/*.safetensors
+!models/neural_lm_distilled_mlx_q8.safetensors
+models/*.onnx

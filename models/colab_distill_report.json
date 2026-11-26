@@ -1,0 +1,25 @@
+{
+  "gpu": "Tesla T4",
+  "teacher": "Qwen/Qwen3.5-4B",
+  "student_base": "msime/pinyin-ime-reranker-25M",
+  "train_sentences": 1600,
+  "val_sentences": 200,
+  "aligned_distill_sequences": 300,
+  "steps": 300,
+  "base_val_nll": 5.36356,
+  "alpha_sweep": {
+    "0.0": 5.36356,
+    "0.25": 5.05978,
+    "0.5": 4.7921,
+    "0.75": 4.62937,
+    "1.0": 4.74829
+  },
+  "chosen_alpha": 0.75,
+  "distilled_val_nll": 4.62937,
+  "wall_seconds": 174.39,
+  "artifacts": {
+    "base_int8_bytes": 25480184,
+    "distilled_int8_bytes": 25480224,
+    "distilled_fp16_onnx_bytes": 109173473
+  }
+}

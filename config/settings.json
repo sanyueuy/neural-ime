@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0-p1",
+  "input_mode": "quanpin",
+  "allow_jianpin": true,
+  "fuzzy_pinyin": false,
+  "paths": {
+    "lexicon_bin": "data/lexicon/lexicon.bin",
+    "lexicon_backups_dir": "data/lexicon/backups",
+    "import_report": "data/lexicon/import_report.json",
+    "user_lexicon": "data/user/user_lexicon.json",
+    "doubao_imported_tsv": "data/user/doubao_imported.tsv"
+  },
+  "privacy": {
+    "offline_default": true,
+    "cloud_sync_enabled": false,
+    "debug_log_enabled": false,
+    "redact_user_text_in_logs": true,
+    "outbound_whitelist": []
+  },
+  "llm": {
+    "enabled": false,
+    "model": "gemini-3.8-flash"
+  }
+}

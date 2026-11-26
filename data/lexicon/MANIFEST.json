@@ -1,0 +1,11 @@
+{
+  "source": "iDvel/rime-ice (8105.dict.yaml + base.dict.yaml)",
+  "license": "GPL-3.0",
+  "output_tsv": "data/lexicon/bootstrap_pinyin.tsv",
+  "output_bin": "data/lexicon/lexicon.bin",
+  "bin_bytes": 20703776,
+  "unique_pinyin_keys": 456113,
+  "unique_jianpin_keys": 145161,
+  "total_entries": 550280,
+  "bin_sha256": "209db5968bf92026264efc6b2d1f962e476ba9140e4d58914aeca83b98f84b89"
+}

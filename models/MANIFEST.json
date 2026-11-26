@@ -1,0 +1,33 @@
+{
+  "neural_lm_base_int8.safetensors": {
+    "bytes": 25480184,
+    "sha256": "0a6ecba69bf1d39c7eb49549c716477dd6c03fdf05757773e1f50435262fb469"
+  },
+  "neural_lm_distilled_int8.safetensors": {
+    "bytes": 25480224,
+    "sha256": "ec3e1224ebb17b36356f77688099d63c51fb1635d14269a41807c0ed0a8a25ec"
+  },
+  "neural_lm_base_mlx_q8.safetensors": {
+    "bytes": 26545990,
+    "sha256": "ba54d1141fddf8ee2dc9ca19f361dc46c1226e56e0ad4d4a926e7334a5154016"
+  },
+  "neural_lm_distilled_mlx_q8.safetensors": {
+    "bytes": 26545990,
+    "sha256": "cb3fcbfbeb58d984c793851f37119e172db4d12bdb7d70d1571981babf3d73be"
+  },
+  "neural_lm_distilled_fp16.onnx": {
+    "bytes": 60770483,
+    "sha256": "44942abe1a2d2d472ee38ed145a03fb4ff451a9bde1e6fd278b7aca0e318cac8"
+  },
+  "vocab.json": {
+    "bytes": 73735,
+    "sha256": "84e23ed1fb4eefce91607db1dcc5443af9d36c9d04c8950ec16c068d6718b48a"
+  },
+  "colab_distill_report.json": {
+    "bytes": 579,
+    "sha256": "f5ef8618f3fa62e7079a7328d37b2101b29b4cf835aca2ba45596e146342a24b"
+  },
+  "base_source": "https://huggingface.co/msime/pinyin-ime-reranker-25M",
+  "base_license": "Apache-2.0",
+  "teacher": "Qwen/Qwen3.5-4B (Apache-2.0)"
+}
